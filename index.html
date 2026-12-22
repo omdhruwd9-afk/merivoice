@@ -4,30 +4,33 @@
 <title>BE ZIDD INDIA Voice</title>
 <style>
 body{font-family:sans-serif;background:#111;color:#fff;text-align:center;padding:20px}
-h1{color:#ffb300}textarea{width:95%;height:180px;font-size:18px;padding:10px;border-radius:10px}
-select,input{font-size:17px;padding:10px;margin:8px;border-radius:8px}
-button{font-size:19px;padding:13px 20px;margin:8px;border:0;border-radius:10px;background:#ffb300;font-weight:bold}
-a{color:#ffb300;display:block;margin:10px;font-size:18px}
+h1{color:#ffb300}textarea{width:95%;height:200px;font-size:18px;padding:10px;border-radius:10px}
+select,input{font-size:17px;padding:10px;margin:8px;border-radius:8px;max-width:95%}
+button{font-size:19px;padding:14px 18px;margin:8px;border:0;border-radius:10px;background:#ffb300;font-weight:bold}
+.big{background:#00c853;color:#fff;width:95%;font-size:21px}
+p{line-height:1.6}
 </style></head><body>
-<h1>🔥 BE ZIDD INDIA 🔥</h1><p>अपनी स्क्रिप्ट लिखो, आवाज़ सुनो</p>
+<h1>🔥 BE ZIDD INDIA 🔥</h1>
+<p>1. स्क्रिप्ट लिखो<br>2. नीचे हरा बटन दबाओ<br>3. खुली साइट में Paste करके Madhur चुनो, Speed 0.8x, Pitch 0%</p>
 <textarea id="t" placeholder="यहाँ अपनी स्क्रिप्ट लिखो..."></textarea><br>
+<button class="big" onclick="male()">🔥 Hindi Male MP3 बनाओ</button><br>
 <select id="v"></select><br>
 <label>स्पीड <input id="s" type="range" min="0.5" max="1.5" step="0.1" value="0.9"></label><br>
 <button onclick="bolo()">▶ आवाज़ सुनो</button>
 <button onclick="speechSynthesis.cancel()">⏹ रोको</button>
-<button onclick="mp3()">⬇ MP3 बनाओ</button>
-<div id="links"></div>
 <script>
+t.value=localStorage.getItem('script')||'';
+t.oninput=()=>localStorage.setItem('script',t.value);
 let voices=[];
 function load(){voices=speechSynthesis.getVoices().filter(x=>x.lang.startsWith('hi')||x.lang.startsWith('en'));
-v.innerHTML=voices.map((x,i)=>`<option value="${i}">${x.name} (${x.lang})</option>`).join('');}
+v.innerHTML=voices.map((x,i)=>`<option value="${i}">${x.name} (${x.lang})</option>`).join('');
+let h=voices.findIndex(x=>x.lang.startsWith('hi'));if(h>=0)v.value=h;}
 speechSynthesis.onvoiceschanged=load;load();
 function bolo(){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.value);
 if(voices[v.value]){u.voice=voices[v.value];u.lang=u.voice.lang}else u.lang='hi-IN';
 u.rate=s.value;speechSynthesis.speak(u);}
-function mp3(){let txt=t.value.trim();if(!txt)return alert('पहले स्क्रिप्ट लिखो');
-let parts=txt.match(/.{1,170}(\s|$)/g)||[txt];links.innerHTML='<p>हर हिस्से पर क्लिक करके MP3 डाउनलोड करो:</p>';
-parts.forEach((p,i)=>{let a=document.createElement('a');
-a.href='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=hi&q='+encodeURIComponent(p);
-a.textContent='⬇ MP3 हिस्सा '+(i+1);a.target='_blank';links.appendChild(a);});}
+async function male(){if(!t.value.trim())return alert('पहले स्क्रिप्ट लिखो');
+try{await navigator.clipboard.writeText(t.value);}catch(e){t.select();document.execCommand('copy');}
+alert('स्क्रिप्ट कॉपी हो गई। अब खुली साइट में Paste करो, Madhur चुनो, Speed 0.8x, Pitch 0%, फिर Generate दबाओ');
+window.open('https://texttospeechh.com','_blank');}
 </script></body></html>
